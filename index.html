@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS WEB</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090a12;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+nav{
+ padding:22px 7%;display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #25243a;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#9875ff}
+nav small{color:#aaa}
+main{
+ max-width:850px;margin:100px auto;
+ padding:20px;text-align:center;
+}
+h1{font-size:clamp(40px,8vw,65px)}
+h1 span{color:#9875ff}
+.subtitle{color:#999;margin:15px 0 35px}
+.search{
+ display:flex;gap:10px;
+ background:#171725;padding:10px;
+ border:1px solid #34314e;
+ border-radius:14px;
+}
+.search input{
+ flex:1;min-width:0;
+ background:transparent;border:0;
+ outline:none;color:white;padding:12px;
+ font-size:16px;
+}
+button{
+ background:#8965f5;color:white;
+ border:0;border-radius:9px;
+ padding:12px 20px;cursor:pointer;
+}
+button:hover{background:#a18aff}
+.shortcuts{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+ gap:15px;margin-top:55px;
+}
+.shortcut{
+ background:#151521;border:1px solid #29283d;
+ border-radius:12px;padding:22px 10px;
+ color:white;text-decoration:none;
+ transition:.25s;
+}
+.shortcut:hover{
+ transform:translateY(-5px);
+ border-color:#9875ff;
+}
+.icon{font-size:27px;margin-bottom:12px}
+.bookmarks{
+ margin-top:45px;text-align:left;
+ background:#151521;padding:22px;
+ border-radius:13px;
+}
+.bookmarks h3{margin-bottom:15px}
+.bookmarks a{
+ display:inline-block;margin:7px;
+ color:#b9a8ff;text-decoration:none;
+}
+footer{color:#666;text-align:center;padding:30px}
+@media(max-width:500px){
+ main{margin:65px auto}
+ .search{flex-direction:column}
+ .search button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">NEXUS <span>WEB</span></div>
+ <small>YOUR WEB DASHBOARD</small>
+</nav>
+
+<main>
+ <h1>EXPLORE <span>FREELY.</span></h1>
+ <p class="subtitle">
+ Your personal internet dashboard
+ </p>
+
+ <form class="search" id="searchForm">
+  <input id="query"
+   placeholder="Search the web or enter a URL..."
+   autocomplete="off">
+  <button>SEARCH</button>
+ </form>
+
+ <div class="shortcuts">
+  <a class="shortcut" href="https://www.google.com">
+   <div class="icon">🔎</div>Google
+  </a>
+  <a class="shortcut" href="https://www.wikipedia.org">
+   <div class="icon">📚</div>Wikipedia
+  </a>
+  <a class="shortcut" href="https://www.youtube.com">
+   <div class="icon">▶️</div>YouTube
+  </a>
+  <a class="shortcut" href="https://www.github.com">
+   <div class="icon">💻</div>GitHub
+  </a>
+  <a class="shortcut" href="https://www.khanacademy.org">
+   <div class="icon">🎓</div>Khan Academy
+  </a>
+  <a class="shortcut" href="https://www.roblox.com">
+   <div class="icon">🎮</div>Roblox
+  </a>
+ </div>
+
+ <div class="bookmarks">
+  <h3>Quick bookmarks</h3>
+  <a href="https://www.google.com">Google</a>
+  <a href="https://www.wikipedia.org">Wikipedia</a>
+  <a href="https://www.github.com">GitHub</a>
+  <a href="https://www.khanacademy.org">Learning</a>
+ </div>
+</main>
+
+<footer>NEXUS WEB © 2026</footer>
+
+<script>
+document.getElementById("searchForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ let value=document.getElementById("query")
+ .value.trim();
+
+ if(!value)return;
+
+ let url;
+
+ try{
+  if(/^https?:\/\//i.test(value)){
+   url=new URL(value);
+  }else if(/^[\w-]+(\.[\w-]+)+/.test(value)){
+   url=new URL("https://"+value);
+  }else{
+   url=new URL(
+    "https://www.google.com/search?q="+
+    encodeURIComponent(value)
+   );
+  }
+
+  window.open(url.href,"_blank","noopener,noreferrer");
+ }catch{
+  alert("Please enter a valid search");
+ }
+});
+</script>
+</body>
+</html>
